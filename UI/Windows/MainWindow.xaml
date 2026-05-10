@@ -1,0 +1,84 @@
+﻿<Window x:Class="GamanetHomework.UI.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GamanetHomework.UI.Windows"
+        xmlns:controls="clr-namespace:GamanetHomework.UI.Controls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=local:MainWindowViewModel}"
+        Title="Gamanet Homework" Height="620" Width="820"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid x:Name="RootContainer">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#E5E7EB"
+                BorderThickness="0,0,0,1" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <ComboBox x:Name="CbSort" Width="160" Height="34"
+                          Grid.Column="0"
+                          HorizontalAlignment="Left" VerticalAlignment="Center"
+                          SelectionChanged="CbSort_SelectionChanged">
+                    <ComboBoxItem Content="(none)"  Tag=""/>
+                    <ComboBoxItem Content="Name"    Tag="Name"/>
+                    <ComboBoxItem Content="Country" Tag="Country"/>
+                </ComboBox>
+
+                <TextBlock Grid.Column="1"
+                           Text="Application"
+                           FontSize="22" FontWeight="Bold" Foreground="#111827"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="CbCountry" Width="200" Height="34"
+                          Grid.Column="2"
+                          HorizontalAlignment="Right" VerticalAlignment="Center"
+                          IsEditable="True" IsReadOnly="True"
+                          Text="{Binding CountryFilterHeader, Mode=OneWay}"
+                          ItemsSource="{Binding CountryFilters}">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Padding" Value="6,2"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Name}"
+                                      IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                      Click="CountryCheckBox_Click"
+                                      Margin="2,3"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="8"
+              SizeChanged="PersonsScrollViewer_SizeChanged">
+            <ItemsControl ItemsSource="{Binding DisplayedPersons}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:PersonCardView/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+    </Grid>
+</Window>
